@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내일 신고는 어제 처리 | 제때 관리국 민원 안내</title>
+<meta name="description" content="어제로 새치기한 사람, 잡으러 갑니다. 자정과 0시 사이의 황동 관청에서 시간 새치기꾼을 단속하는 스팀펑크 코미디.">
+<meta property="og:title" content="내일 신고는 어제 처리">
+<meta property="og:description" content="어제로 새치기한 사람, 잡으러 갑니다.">
+<meta property="og:image" content="https://quinnlee2001.github.io/ontime/images/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1322;--navy:#131f36;--panel:#1a2944;--line:#2c3f63;--brass:#c9a24c;--brass2:#ecd28a;--paper:#efe6cf;--dim:#9aa6bd;--leather:#7b4c2c;--c:var(--brass)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-size:1.02rem;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+body.gated{overflow:hidden}
+a{color:var(--brass2)}
+h1,h2,h3,.sign,.go,.play,.stamp,.stats b,.ticket .no{font-family:"Hahmlet","Noto Serif KR",serif}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+
+/* 입장: 번호표 */
+.gate{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 30%,#1b2a48 0,#070c17 70%);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.gate[hidden]{display:none}
+.ticket{width:min(22rem,100%);background:var(--paper);color:#1c2233;text-align:center;padding:1.4rem 1.3rem 1.2rem;border-radius:4px;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.6);transition:opacity .5s,transform .5s}
+.ticket:before,.ticket:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,transparent 6px,var(--paper) 6.5px) -8px 0/16px 10px repeat-x}
+.ticket:before{top:-9px;transform:scaleY(-1)}
+.ticket:after{bottom:-9px}
+.gate.out .ticket{opacity:0;transform:translateY(-40px) rotate(-3deg)}
+.ticket .deck{margin:0;font-weight:700;letter-spacing:.12em;font-size:.9rem;color:#5b4a22;border-bottom:2px solid #1c2233;padding-bottom:.5rem}
+.ticket .lab{margin:1rem 0 0;font-size:.9rem;color:#4a5065}
+.ticket .no{margin:0;font-size:4.2rem;font-weight:800;line-height:1.1;letter-spacing:.04em}
+.ticket .msg{margin:.4rem 0 0;font-weight:700}
+.ticket .where{margin:1rem 0 0;padding-top:.8rem;border-top:2px dashed #8a8672;font-size:.92rem;color:#3b4157}
+.go{margin-top:1.1rem;min-height:48px;padding:.5rem 2.2rem;font-size:1.2rem;font-weight:800;color:var(--paper);background:#16223a;border:2px solid #16223a;border-radius:6px;cursor:pointer}
+.go:hover,.go:focus-visible{background:var(--brass);color:#16223a}
+.ticket .fine{margin:.9rem 0 0;font-size:.78rem;color:#5d6377;line-height:1.5}
+
+/* 머리 */
+header{position:relative;padding:3.6rem 1rem 3rem;text-align:center;overflow:hidden;background:linear-gradient(180deg,#0b1322 0,#14213b 70%,#1a2944 100%)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(180deg,var(--brass2),var(--brass) 45%,#7d6226);box-shadow:0 -6px 0 #0b1322,0 -9px 0 var(--leather)}
+.gear{position:absolute;color:var(--brass);opacity:.13;pointer-events:none}
+.gear.g1{width:26rem;height:26rem;right:-9rem;top:-7rem;animation:turn 90s linear infinite}
+.gear.g2{width:15rem;height:15rem;left:-6rem;bottom:-4rem;animation:turn 60s linear infinite reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.steam{position:absolute;inset:0;background:radial-gradient(ellipse 40% 30% at 20% 85%,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 45% 35% at 80% 20%,rgba(255,255,255,.05),transparent 70%);pointer-events:none}
+.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--paper);background:rgba(0,0,0,.35)}
+.hub svg{width:17px;height:20px;flex:none}
+.hub:hover,.hub:focus-visible{color:var(--ink);background:var(--brass)}
+header>*{position:relative}
+header>.gear,header>.steam,header>.hub{position:absolute}
+.sign{display:inline-block;margin:0;padding:.25rem 1.1rem;font-weight:700;letter-spacing:.14em;font-size:.95rem;color:var(--ink);background:linear-gradient(180deg,var(--brass2),var(--brass));border-radius:3px;box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--brass)}
+h1{margin:1.3rem auto .4rem;max-width:44rem;font-size:clamp(2rem,8vw,3.6rem);line-height:1.2;font-weight:800;color:var(--brass2);text-shadow:0 3px 0 #000}
+h1 img{display:block;width:min(100%,36rem);height:auto;margin:0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.one{margin:.3rem 0 0;font-size:1.2rem;font-weight:700}
+.greet{margin:1rem auto 0;max-width:34rem;color:var(--dim)}
+.greet.say{margin-top:.3rem;color:var(--paper);font-style:normal}
+.stats{list-style:none;margin:1.8rem auto 0;padding:0;max-width:34rem;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--brass);border-radius:6px;background:rgba(7,12,24,.7)}
+.stats li{padding:.55rem .2rem;border-left:1px solid var(--line)}
+.stats li:first-child{border-left:0}
+.stats b{display:block;font-size:1.7rem;line-height:1.2;color:var(--brass2)}
+.stats span{font-size:.9rem;color:var(--dim)}
+
+/* 차례 띠 */
+nav{position:sticky;top:0;z-index:5;background:#0e1830;border-bottom:2px solid var(--brass)}
+.bar{max-width:60rem;margin:0 auto;display:flex;align-items:center;gap:.5rem;padding:0 .6rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;padding:.75rem .6rem;font-size:.96rem;white-space:nowrap;text-decoration:none;color:var(--paper)}
+nav a:hover,nav a:focus-visible{color:var(--brass2)}
+.play{flex-shrink:0;padding:.3rem .7rem;font-size:.9rem;font-weight:700;color:var(--dim);border:1px dashed var(--dim);border-radius:6px;white-space:nowrap;cursor:default}
+
+/* 본문 */
+main{max-width:60rem;margin:0 auto;padding:1rem 1rem 2rem}
+.sheet{margin:2.2rem 0;padding:1.5rem 1.3rem 1.6rem;background:var(--navy);border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:6px}
+h2{margin:0 0 .8rem;font-size:1.65rem;line-height:1.3;color:var(--brass2)}
+h2 small{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:.9rem;font-weight:400;color:var(--dim);letter-spacing:.02em}
+h3{margin:1.6rem 0 .5rem;font-size:1.15rem;color:var(--paper);padding-left:.7rem;border-left:4px solid var(--brass)}
+p{margin:.7rem 0}
+.notice{margin:1rem 0;padding:.8rem 1rem;background:var(--paper);color:#1c2233;border-radius:4px;font-weight:700}
+ul.plain{margin:.4rem 0;padding-left:1.2rem}
+ul.plain li{margin:.25rem 0}
+dl.words{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:.6rem 0 0}
+dl.words dt{font-weight:700;color:var(--brass2)}
+dl.words dd{margin:0}
+ol.flow{list-style:none;margin:.6rem 0 0;padding:0;counter-reset:f;display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+ol.flow li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+ol.flow li:before{content:counter(f);display:block;font-family:"Hahmlet",serif;font-weight:800;font-size:1.4rem;color:var(--brass)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem}
+.group h3{margin-top:0}
+ul.rooms{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+ul.rooms li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--leather);border-radius:4px;padding:.6rem .8rem}
+ul.rooms b{display:block;color:var(--brass2)}
+ul.rooms span{font-size:.96rem}
+
+/* 눈금 문자판 */
+.dialwrap{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center;margin-top:.8rem}
+.dial{--r:8.6rem;position:relative;width:calc(var(--r)*2 + 5.6rem);height:calc(var(--r)*2 + 3.4rem);margin:0 auto}
+.dial .face{position:absolute;left:50%;top:50%;width:calc(var(--r)*2 - 3.2rem);height:calc(var(--r)*2 - 3.2rem);transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--brass);background:radial-gradient(circle,#22345a 0,#0e1830 72%);box-shadow:inset 0 0 0 6px #0e1830,inset 0 0 0 8px var(--leather)}
+.dial .hand{position:absolute;left:50%;top:50%;width:6px;height:calc(var(--r) - 2.6rem);margin-left:-3px;background:linear-gradient(180deg,var(--brass2),var(--brass));transform-origin:50% 0;transform:rotate(calc(180deg + var(--a,0deg)));transition:transform .6s cubic-bezier(.3,1.5,.5,1);border-radius:0 0 3px 3px}
+.dial .hub2{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px var(--ink)}
+.dial ul{list-style:none;margin:0;padding:0}
+.dial li{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(calc(var(--i)*36deg)) translateY(calc(var(--r)*-1)) rotate(calc(var(--i)*-36deg))}
+.dial button{position:absolute;transform:translate(-50%,-50%);width:max-content;min-width:3.2rem;min-height:44px;max-width:6.4rem;overflow-wrap:normal;word-break:keep-all;padding:.2rem .5rem;font:inherit;font-size:.86rem;font-weight:700;line-height:1.25;color:var(--paper);background:var(--panel);border:1px solid var(--brass);border-radius:6px;cursor:pointer}
+.dial button[aria-pressed="true"]{background:var(--brass);color:var(--ink)}
+.markout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;min-height:7.5rem}
+.markout b{display:block;font-family:"Hahmlet",serif;font-size:1.4rem;color:var(--brass2)}
+.markout small{color:var(--dim)}
+.marklist{display:none}
+
+/* 인물 */
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .2rem}
+.filter button{min-height:44px;padding:0 1rem;font:inherit;font-weight:700;color:var(--paper);background:transparent;border:1px solid var(--brass);border-radius:6px;cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--brass);color:var(--ink)}
+.faction[hidden]{display:none}
+ul.people{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.person{display:grid;grid-template-columns:84px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.photo{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#22345a 0 10px,#1d2d4f 10px 20px);border-right:1px solid var(--line);box-shadow:inset 0 -6px 0 var(--c)}
+.photo span{font-family:"Hahmlet",serif;font-weight:800;font-size:2rem;color:var(--c);opacity:.85}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.person .txt{padding:.6rem .8rem .75rem;min-width:0}
+.person b{font-size:1.12rem}
+.person small{display:block;color:var(--c);font-weight:700;font-size:.84rem;line-height:1.5}
+.person .type{display:inline-block;margin:.25rem 0 .2rem;padding:.05rem .5rem;font-style:normal;font-size:.82rem;color:var(--dim);border:1px solid var(--line);border-radius:99px}
+.person .job{display:block;font-size:.96rem;line-height:1.55}
+
+/* 숫자 */
+ul.nums{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+ul.nums li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem}
+ul.nums b{display:block;font-family:"Hahmlet",serif;font-size:1.15rem;color:var(--brass2)}
+ul.nums span{font-size:.96rem}
+pre.rec{margin:1rem 0 0;padding:.7rem .9rem;background:#070c17;border:1px solid var(--line);border-radius:4px;font-family:ui-monospace,"D2Coding",monospace;font-size:.9rem;white-space:pre-wrap;color:var(--brass2)}
+dl.cmd{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;margin:.5rem 0 0}
+dl.cmd dt{font-weight:700;color:var(--brass2);font-family:ui-monospace,monospace}
+dl.cmd dd{margin:0}
+.enter{text-align:center}
+.stamp{display:inline-block;margin-top:.6rem;padding:.7rem 1.8rem;font-size:1.3rem;font-weight:800;color:var(--dim);border:2px dashed var(--dim);border-radius:6px;cursor:default}
+
+footer{text-align:center;color:var(--dim);padding:0 1rem 3rem;font-size:.92rem}
+footer .last{color:var(--paper);font-weight:700}
+footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--brass)}
+footer .hubline a:hover,footer .hubline a:focus-visible{color:var(--paper)}
+
+@media (max-width:760px){
+  .two,ul.rooms,ul.people,ul.nums{grid-template-columns:1fr}
+  ol.flow{grid-template-columns:repeat(2,1fr)}
+  .dialwrap{grid-template-columns:1fr}
+  .sheet{padding:1.2rem 1rem 1.3rem}
+  .gear.g1{width:18rem;height:18rem;right:-8rem}
+}
+@media (max-width:430px){
+  .dial{--r:6.6rem}
+  .dial button{font-size:.78rem;max-width:4.1rem;padding:.15rem .35rem}
+  dl.words,dl.cmd{grid-template-columns:1fr;gap:0}
+  dl.words dd,dl.cmd dd{margin-bottom:.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .gear{animation:none!important}
+  .dial .hand,.ticket{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <div class="ticket">
+    <p class="deck">제때 관리국 · 대합실</p>
+    <p class="lab">대기 번호</p>
+    <p class="no" id="ticketNo">000</p>
+    <p class="msg">「앞에 어제 신고하신 분들이 계십니다.」</p>
+    <p class="where">자정과 0시 사이, 황동 청사 1층.<br>창밖은 늘 같은 어스름입니다.</p>
+    <button class="go" type="button" id="goBtn">접수대로</button>
+    <p class="fine">이 안내는 가상의 이야기를 소개합니다. 실존 인물과 실제 사건은 나오지 않습니다.</p>
+  </div>
+</div>
+
+<header>
+  <svg class="gear g1" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="22" stroke-dasharray="22 22" /><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="100" cy="100" r="16" fill="none" stroke="currentColor" stroke-width="10"/><path d="M100 46v108M46 100h108M62 62l76 76M138 62l-76 76" stroke="currentColor" stroke-width="9"/></svg>
+  <svg class="gear g2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="22" stroke-dasharray="22 22" /><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="100" cy="100" r="16" fill="none" stroke="currentColor" stroke-width="10"/><path d="M100 46v108M46 100h108M62 62l76 76M138 62l-76 76" stroke="currentColor" stroke-width="9"/></svg>
+  <div class="steam" aria-hidden="true"></div>
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+  <p class="sign">제때 관리국 · 민원 안내</p>
+  <h1><img src="images/title-logo.webp" alt="내일 신고는 어제 처리" width="1200" height="539"></h1>
+  <p class="one">어제로 새치기한 사람, 잡으러 갑니다.</p>
+  <p class="greet">「제때 관리국입니다. 번호표를 뽑고 차례를 기다려 주십시오.」</p>
+  <p class="greet say">"어제 신고하신 건은 내일 처리됩니다."</p>
+  <ul class="stats" aria-label="숫자로 보는 작품"><li><b>20</b><span>등장인물</span></li><li><b>10</b><span>눈금</span></li><li><b>8</b><span>단골</span></li><li><b>10</b><span>엔딩</span></li></ul>
+</header>
+
+<nav aria-label="목차">
+  <div class="bar">
+  <ul>
+    <li><a href="#world">관리국</a></li>
+    <li><a href="#lore">배경</a></li>
+    <li><a href="#groups">두 무리</a></li>
+    <li><a href="#places">다니실 곳</a></li>
+    <li><a href="#people">등장인물</a></li>
+    <li><a href="#start">시작</a></li>
+    <li><a href="#numbers">숫자</a></li>
+    <li><a href="#play">할 수 있는 일</a></li>
+  </ul>
+  <span class="play" aria-disabled="true">공개 예정</span>
+  </div>
+</nav>
+
+<main>
+
+<section class="sheet" id="world">
+  <h2>제때 관리국 <small>자정과 0시 사이의 황동 관청</small></h2>
+  <p>자정과 0시 사이에는 틈이 있고, 거기에 황동 관청이 하나 서 있습니다. 이름은 제때 관리국. 모든 사람과 물건이 제때에 있게 하는 곳입니다. 현판의 표어는 「내일 신고는 어제 처리」. 신고함은 오늘도 밀려 있습니다.</p>
+  <p>시간은 줄입니다. 누구나 제 차례를 기다려 내일에 닿습니다. 그 줄을 건너뛰는 짓을 여기서는 새치기라고 부릅니다. 어제로 가서 복권 번호를 적어 오고, 조상에게 땅을 사라고 귀띔하고, 덜 마른 명화 귀퉁이에 제 고양이를 그려 넣습니다. 대부분 경범죄이고, 과태료 대상입니다.</p>
+  <p class="notice">당신은 단속과에 새로 발령받은 현장 요원입니다. 발령장에 찍힌 날짜는 '내일'. 그런 서류는 관리국에서도 처음이라, 다들 당신을 궁금해합니다.</p>
+  <h3>낱말</h3>
+  <dl class="words">
+<dt>틈</dt><dd>자정과 0시 사이. 어느 시대에도 속하지 않는 곳입니다.</dd>
+<dt>자정 청사</dt><dd>틈에 선 황동 관청. 태엽과 증기로 돕니다.</dd>
+<dt>회전문</dt><dd>1층 홀의 큰 황동 문. 요원을 어제 쪽의 시대로 내보냅니다.</dd>
+<dt>눈금</dt><dd>문이 열리는 시대. 열 곳입니다.</dd>
+<dt>새치기, 새치기꾼</dt><dd>시간의 차례를 건너뛰는 짓과 그 사람.</dd>
+<dt>되감개</dt><dd>새치기꾼이 쓰는 회중시계 꼴의 불법 장치.</dd>
+<dt>제때 사람</dt><dd>자기 시대에서 자기 차례대로 사는 보통 사람.</dd>
+<dt>겉보기</dt><dd>문이 요원에게 입혀 주는 위장. 그 시대 사람 눈에는 그 시대 옷으로 보입니다.</dd>
+<dt>어긋남</dt><dd>과거를 건드린 만큼 오르는 값. 관리국이 막으려는 것입니다.</dd>
+<dt>뒷수습</dt><dd>물건을 되찾고, 제자리에 놓고, 그럴듯한 이야기를 남기는 일.</dd>
+<dt>단골</dt><dd>잡혀도 또 저지르는, 얼굴이 익은 새치기꾼 여덟 명.</dd>
+  </dl>
+</section>
+
+<section class="sheet" id="lore">
+  <h2>배경 <small>황동과 가죽과 김</small></h2>
+  <h3>청사</h3>
+  <ul class="plain">
+    <li>관리국의 모든 것은 황동과 가죽과 김으로 되어 있습니다. 전기는 회전문을 넘지 못하기 때문입니다. 요즘 사람이 들고 온 휴대전화는 여기서 꺼진 쇳덩이입니다.</li>
+    <li>창밖은 늘 해 뜨기 직전 같은 어스름이지만 청사 안의 근무 시계는 돕니다. 아홉 시에 시보 호각이 울리면 출근, 여섯 시에 울리면 퇴근. 지켜지는 날은 드뭅니다.</li>
+    <li>일하는 사람들은 열 시대에서 왔습니다. 같은 남청 제복에 저마다 제 시대의 모자를 쓰고 다닙니다. 보안관의 챙 모자, 선비의 갓, 해적의 삼각모.</li>
+    <li>신고는 모든 시대에 숨겨 둔 민원함으로 들어옵니다. 소원을 비는 우물, 회사 건의함, 느티나무 구멍. 넣는 사람은 소원인 줄 압니다.</li>
+  </ul>
+  <h3>회전문의 규칙</h3>
+  <ul class="plain">
+    <li>문은 한 번에 한 시대로만 열립니다. 사건 하나에 시대 하나.</li>
+    <li>문은 어제 쪽으로만 열립니다.</li>
+    <li>요원은 나온 자리로 돌아가야 돌아올 수 있습니다. 현장에서 쓴 시간만큼 본부의 시간도 흐릅니다.</li>
+    <li>요원은 제 출신 시대로는 출동하지 않습니다. 그래서 누구에게나 못 가는 고향이 하나씩 있습니다.</li>
+    <li>사람이 나고 죽는 일, 큰 싸움과 재난은 바뀌지 않습니다. 바뀌는 것은 잔줄뿐입니다. 누가 뭘 샀는지, 그림 귀퉁이에 무엇이 있는지.</li>
+  </ul>
+  <h3>사건 하나의 흐름</h3>
+  <ol class="flow">
+    <li>신고가 떨어집니다. 자료실에서 그 시대의 자료를, 정비창에서 시계를 받습니다.</li>
+    <li>문지기가 눈금을 돌립니다. 그 시대에서 튀는 옷과 째깍 소리를 따라갑니다.</li>
+    <li>잡거나, 놓칩니다. 놓쳐도 이야기는 이어집니다.</li>
+    <li>치우고 돌아옵니다. 보고서를 쓰고 구내식당에서 밥을 먹습니다.</li>
+  </ol>
+</section>
+
+<section class="sheet" id="groups">
+  <h2>두 무리 <small>잡는 쪽과 잡히는 쪽</small></h2>
+  <div class="two">
+    <div class="group">
+      <h3>본부 사람들 · 열두 명</h3>
+      <p>열 시대에서 온 관리국 직원들. 같은 남청 제복에 저마다 제 시대의 모자를 씁니다. 단속과, 접수대, 자료실, 정비창, 회전문, 시계탑, 국장실, 대기실에서 일합니다.</p>
+    </div>
+    <div class="group">
+      <h3>단골들 · 여덟 명</h3>
+      <p>잡혀도 또 저지르는, 얼굴이 익은 새치기꾼들. 관리국 서류에 별명이 하나씩 있고, 대기실에 제 방이 있습니다. 사정을 들어 주면 정이 쌓입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="places">
+  <h2>다니실 곳 <small>청사 열 곳, 눈금 열 곳</small></h2>
+  <h3>자정 청사</h3>
+  <ul class="rooms">
+<li><b>접수대와 대합실</b><span>천장의 관에서 신고 캡슐이 떨어집니다. 번호표를 뽑고 기다리는 곳이고, 첫 장면의 자리입니다.</span></li>
+<li><b>단속과 사무실</b><span>요원들의 책상과 본부 큰 계기판이 있습니다.</span></li>
+<li><b>회전문 홀</b><span>큰 황동 문과 눈금 문자판, 증기 보일러, 긴 의자.</span></li>
+<li><b>자료실</b><span>열 눈금의 기록. 과거의 잔줄이 바뀌면 책의 줄도 바뀝니다.</span></li>
+<li><b>정비창</b><span>문과 보일러를 고치고, 압수한 되감개를 뜯어 봅니다.</span></li>
+<li><b>시계탑</b><span>청사 큰 시계와 시보 호각이 있습니다.</span></li>
+<li><b>대기실</b><span>붙잡힌 새치기꾼이 머무는 곳. 단골마다 방이 정해져 있습니다.</span></li>
+<li><b>국장실</b><span>국장 직무대리가 큰 결재를 내일로 미루는 방.</span></li>
+<li><b>구내식당</b><span>열 눈금의 밥이 섞여 나옵니다. 쉬어 가는 자리입니다.</span></li>
+<li><b>틈새 골목</b><span>청사 뒤의 골목. 시계포와 고물전, 풀려난 단골들의 셋방.</span></li>
+  </ul>
+  <h3>문이 열리는 열 곳</h3>
+  <p>회전문 위의 문자판입니다. 눈금을 눌러 돌려 보세요.</p>
+  <div class="dialwrap">
+    <div class="dial" id="dial">
+      <div class="face" aria-hidden="true"></div>
+      <div class="hand" aria-hidden="true"></div>
+      <div class="hub2" aria-hidden="true"></div>
+      <ul>
+<li style="--i:0"><button type="button" data-i="0" data-d="요즘 서울의 지난주 어느 날. 복권 번호와 한정판 줄." aria-pressed="true">지난주</button></li>
+<li style="--i:1"><button type="button" data-i="1" data-d="1990년대 끝자락의 서울. 삐삐와 비디오 가게와 만화방." aria-pressed="false">세기말</button></li>
+<li style="--i:2"><button type="button" data-i="2" data-d="황야의 역마차 마을. 금맥 자리와 결투." aria-pressed="false">개척 마을</button></li>
+<li style="--i:3"><button type="button" data-i="3" data-d="더운 바다의 무법 항구. 그려지기도 전에 팔리는 보물 지도." aria-pressed="false">해적 항구</button></li>
+<li style="--i:4"><button type="button" data-i="4" data-d="운하와 공방의 도시. 덜 마른 그림들." aria-pressed="false">화가의 도시</button></li>
+<li style="--i:5"><button type="button" data-i="5" data-d="조선 후기 한양의 장터와 과거 시험장." aria-pressed="false">저잣거리</button></li>
+<li style="--i:6"><button type="button" data-i="6" data-d="옛 제국 수도의 경기장과 목욕탕." aria-pressed="false">전차 경기장</button></li>
+<li style="--i:7"><button type="button" data-i="7" data-d="모래 왕국의 무덤 공사장." aria-pressed="false">큰 무덤</button></li>
+<li style="--i:8"><button type="button" data-i="8" data-d="빙하기의 동굴과 설원." aria-pressed="false">첫 벽화</button></li>
+<li style="--i:9"><button type="button" data-i="9" data-d="공룡의 숲. 사람이 없습니다." aria-pressed="false">큰도마뱀 숲</button></li>
+      </ul>
+    </div>
+    <div class="markout" aria-live="polite"><small>지금 눈금</small><b id="markName">지난주</b><span id="markDesc">요즘 서울의 지난주 어느 날. 복권 번호와 한정판 줄.</span></div>
+  </div>
+  <noscript><ul class="plain">
+<li><b>지난주</b> 요즘 서울의 지난주 어느 날. 복권 번호와 한정판 줄.</li>
+<li><b>세기말</b> 1990년대 끝자락의 서울. 삐삐와 비디오 가게와 만화방.</li>
+<li><b>개척 마을</b> 황야의 역마차 마을. 금맥 자리와 결투.</li>
+<li><b>해적 항구</b> 더운 바다의 무법 항구. 그려지기도 전에 팔리는 보물 지도.</li>
+<li><b>화가의 도시</b> 운하와 공방의 도시. 덜 마른 그림들.</li>
+<li><b>저잣거리</b> 조선 후기 한양의 장터와 과거 시험장.</li>
+<li><b>전차 경기장</b> 옛 제국 수도의 경기장과 목욕탕.</li>
+<li><b>큰 무덤</b> 모래 왕국의 무덤 공사장.</li>
+<li><b>첫 벽화</b> 빙하기의 동굴과 설원.</li>
+<li><b>큰도마뱀 숲</b> 공룡의 숲. 사람이 없습니다.</li>
+  </ul></noscript>
+</section>
+
+<section class="sheet" id="people">
+  <h2>등장인물 스무 명 <small>다들 제 시대의 버릇이 있습니다</small></h2>
+  <div class="filter" role="group" aria-label="무리 거르기"><button type="button" data-f="all" aria-pressed="true">전부</button><button type="button" data-f="hq" aria-pressed="false">본부 사람들</button><button type="button" data-f="reg" aria-pressed="false">단골들</button></div>
+<div class="faction" data-f="hq">
+<h3>본부 사람들</h3>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>해</span></div><div class="txt"><b>해티 콜드웰</b><small>여 · 43 · 단속과장</small><i class="type">왕년의 전설</i><span class="job">무용담이 전부 사실인 전직 보안관.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>정</span></div><div class="txt"><b>정시우</b><small>남 · 32 · 요원</small><i class="type">칼퇴근하는 상식인</i><span class="job">여섯 시 전에 사건을 끝내려는 당신의 사수.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>선</span></div><div class="txt"><b>선미리</b><small>여 · 28 · 요원</small><i class="type">먼저 와 있는 사람</i><span class="job">범인이 달아날 곳에 늘 먼저 가 있는 에이스.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>담</span></div><div class="txt"><b>담서헌</b><small>남 · 26 · 요원</small><i class="type">옛날 사람</i><span class="job">과거 보러 가다 틈에 떨어진 선비. 당신과 같은 날 발령.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>디</span></div><div class="txt"><b>디에고 살가도</b><small>남 · 35 · 요원</small><i class="type">도망치는 버릇이 남은 특채</i><span class="job">관리국의 첫 단골이었던 특채. 곤란하면 몸이 먼저 달아납니다.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>설</span></div><div class="txt"><b>설준서</b><small>남 · 30 · 접수 주임</small><i class="type">차례 지킴이</i><span class="job">누구에게나 번호표를 뽑게 합니다.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>사</span></div><div class="txt"><b>사서연</b><small>여 · 33 · 기록관</small><i class="type">한쪽만 아는 사람</i><span class="job">바뀌기 전을 혼자 기억합니다.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>키</span></div><div class="txt"><b>키아라 파브리</b><small>여 · 27 · 정비공</small><i class="type">시간 가는 줄 모르는 몰입가</i><span class="job">대답이 한 박자 늦습니다. 인사는 &quot;지금 무슨 요일이야?&quot;</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>진</span></div><div class="txt"><b>진종일</b><small>남 · 58 · 문지기</small><i class="type">시제가 엉킨 어른</i><span class="job">어제와 내일을 섞어 말합니다.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>신</span></div><div class="txt"><b>신호수</b><small>남 · 34 · 시계탑지기</small><i class="type">때를 아는 사람</i><span class="job">남의 때는 &quot;지금요&quot; 하고 짚어 주는데, 제 인사는 늘 한발 늦습니다.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>유</span></div><div class="txt"><b>유예서</b><small>여 · 51 · 국장 직무대리</small><i class="type">내일로 미루는 윗사람</i><span class="job">큰 결재는 내일 합니다.</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>여</span></div><div class="txt"><b>여유진</b><small>여 · 38 · 대기실 간수</small><i class="type">기다리는 사람</i><span class="job">기다리는 것을 세상에서 제일 잘합니다.</span></div></li>
+</ul>
+</div>
+<div class="faction" data-f="reg">
+<h3>단골들</h3>
+<ul class="people">
+<li class="person" style="--c:#a888e0"><div class="photo" aria-hidden="true"><span>예</span></div><div class="txt"><b>예고운</b><small>여 · 29 · '어제 예고'</small><i class="type">예고 없이는 못 훔치는 괴도</i><span class="job">예고장이 늘 훔친 뒤에 도착하는 괴도.</span></div></li>
+<li class="person" style="--c:#e0b83a"><div class="photo" aria-hidden="true"><span>당</span></div><div class="txt"><b>당선영</b><small>여 · 27 · '한 끗'</small><i class="type">한 끗 차이로 틀리는 사람</i><span class="job">복권 번호가 매번 한 자리 틀립니다.</span></div></li>
+<li class="person" style="--c:#4fae82"><div class="photo" aria-hidden="true"><span>가</span></div><div class="txt"><b>가문영</b><small>남 · 46 · '종손'</small><i class="type">조상에게 칭찬받고 싶은 후손</i><span class="job">조상에게 귀띔하러 갔다가 이삿짐만 나르고 옵니다.</span></div></li>
+<li class="person" style="--c:#c2b56c"><div class="photo" aria-hidden="true"><span>방</span></div><div class="txt"><b>방주희</b><small>여 · 30 · '방주'</small><i class="type">다 품어 오는 사람</i><span class="job">사라진 짐승을 &#x27;구조&#x27;해 옵니다.</span></div></li>
+<li class="person" style="--c:#f1ece2"><div class="photo" aria-hidden="true"><span>서</span></div><div class="txt"><b>서명우</b><small>남 · 29 · '고양이 서명'</small><i class="type">시대를 잘못 타고났다는 화가</i><span class="job">명화 귀퉁이에 제 고양이를 그려 넣습니다.</span></div></li>
+<li class="person" style="--c:#a3b04e"><div class="photo" aria-hidden="true"><span>용</span></div><div class="txt"><b>용수철</b><small>남 · 67 · '시계포'</small><i class="type">고장 난 것을 못 지나치는 장인</i><span class="job">틈새 골목의 시계포 영감.</span></div></li>
+<li class="person" style="--c:#c3cbd0"><div class="photo" aria-hidden="true"><span>송</span></div><div class="txt"><b>송구현</b><small>남 · 26 · '이불킥'</small><i class="type">흑역사를 고치러 다니는 사람</i><span class="job">창피했던 순간을 고치러 다닙니다.</span></div></li>
+<li class="person" style="--c:#e0665a"><div class="photo" aria-hidden="true"><span>구</span></div><div class="txt"><b>구수연</b><small>여 · 41 · '마지막 손님'</small><i class="type">사라진 맛을 찾아다니는 사람</i><span class="job">문 닫는 밥집의 마지막 날에만 갑니다.</span></div></li>
+</ul>
+</div>
+</section>
+
+<section class="sheet" id="start">
+  <h2>시작하는 법 <small>임용 접수</small></h2>
+  <ul class="plain">
+    <li>접수대에서 임용 신청서를 한 번에 채웁니다. 신규 임용과 재임용·전입 가운데 고르고, 출신 시대와 하던 일, 기술과 소지품을 적습니다.</li>
+    <li>신규 임용은 제 시대에서 막 틈으로 온 새 요원입니다. 재임용·전입은 관리국에 기록이 있는 사람입니다.</li>
+    <li>출신 시대는 자유입니다. 문이 열리는 열 곳 가운데 하나를 적으면 그곳은 출동할 수 없는 고향이 됩니다.</li>
+    <li>만나고 싶은 인물은 지원 동기에 이름이나 취향으로 적어 주세요.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="numbers">
+  <h2>상태창의 숫자 <small>여섯 값</small></h2>
+  <p>응답마다 끝에 붙는 기록의 [스탯] 줄에 여섯 값이 적힙니다.</p>
+  <ul class="nums">
+<li><b>어긋남</b><span>본부 큰 계기판의 바늘. 사건을 닫을 때마다 현장이 얼마나 엉켰는지에 따라 쌓입니다. 내리는 길은 드뭅니다.</span></li>
+<li><b>현장</b><span>지금 맡은 사건의 어긋남. 새치기꾼의 장난이 퍼지거나 당신이 그 시대에 안 맞는 짓을 하면 오르고, 뒷수습으로 내립니다. 돌아오면 0이 됩니다.</span></li>
+<li><b>종결</b><span>체포로 닫은 사건의 수.</span></li>
+<li><b>신임</b><span>본부 사람들의 믿음. 닫은 사건과 지킨 약속으로 오르고 시말서로 내립니다.</span></li>
+<li><b>단골</b><span>단골들과 쌓인 정. 사정을 들어 주고 수법을 알아봐 주면 오릅니다.</span></li>
+<li><b>특채</b><span>정보원이나 요원이 된 단골의 수.</span></li>
+  </ul>
+  <pre class="rec">[스탯]: 어긋남 19｜현장 35｜종결 2｜신임 31｜단골 8｜특채 0</pre>
+  <p>머리줄에는 근무 일수, 턴, 본부 시각, 그리고 출동 중이면 현장의 시대와 시각이 함께 찍힙니다.</p>
+</section>
+
+<section class="sheet" id="play">
+  <h2>할 수 있는 일 <small>잡고, 치우고, 밥을 먹습니다</small></h2>
+  <ul class="plain">
+    <li>신고를 받아 출동합니다. 탐문하고, 쫓고, 잡고, 치웁니다.</li>
+    <li>단골의 수법을 본부 사람들에게 묻거나 직접 겪어 알아냅니다.</li>
+    <li>잡은 사람의 사정을 듣습니다. 정이 쌓이면 정보원이나 동료가 됩니다.</li>
+    <li>구내식당에서 열 시대의 밥을 먹고, 틈새 골목을 걷고, 자료실에서 어제와 달라진 줄을 찾습니다.</li>
+    <li>로맨스는 원할 때만 진전됩니다. 당신의 성별은 자유입니다.</li>
+  </ul>
+  <h3>단축어</h3>
+  <dl class="cmd">
+    <dt>/요약</dt><dd>지금까지의 일과 현재 상황 정리</dd>
+    <dt>/사칭교정</dt><dd>AI가 내 대사나 행동을 대신 썼을 때</dd>
+    <dt>/사건철</dt><dd>맡은 사건과 단골 수법 한눈에 보기</dd>
+    <dt>/다음날</dt><dd>하루를 마치고 다음 날 아침으로</dd>
+    <dt>/한걸음</dt><dd>전개가 너무 빠르거나 다들 너무 순할 때</dd>
+    <dt>/쉬어가기</dt><dd>사건 없이 한숨 돌리는 장면</dd>
+  </dl>
+  <h3>추천 설정</h3>
+  <ul class="plain">
+    <li>울트라챗 1.0, 출력량 3배. 기록이 잘리면 더 올려 주세요.</li>
+    <li>답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</li>
+    <li>채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+    <li>대사는 "큰따옴표", 행동은 *별표* 사이에 적어 주세요.</li>
+  </ul>
+</section>
+
+<section class="sheet enter">
+  <h2>입장</h2>
+  <p>크랙에서 곧 공개합니다. 공개하면 이 단추가 열립니다.</p>
+  <span class="stamp" aria-disabled="true">공개 예정</span>
+</section>
+
+</main>
+
+<footer>
+  <p class="last">「다음 번호 손님, 접수대로 와 주십시오.」</p>
+  <p>이 안내는 가상의 이야기를 소개합니다. 실존 인물과 실제 사건은 나오지 않습니다. 등장인물은 전원 성인입니다.</p>
+  <p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
+</footer>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate'),go=document.getElementById('goBtn');
+  var behind=document.querySelectorAll('header,nav,main,footer');
+  function lock(on){for(var i=0;i<behind.length;i++){behind[i].inert=on;}document.body.classList.toggle('gated',on);gate.hidden=!on;}
+  var saved=null;try{saved=sessionStorage.getItem('ontime-in');}catch(e){}
+  if(saved===null){
+    var no=document.getElementById('ticketNo');
+    if(no){no.textContent=String(100+Math.floor(Math.random()*900));}
+    lock(true);go.focus();
+  }
+  go.addEventListener('click',function(){
+    try{sessionStorage.setItem('ontime-in','1');}catch(e){}
+    gate.classList.add('out');go.disabled=true;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function(){lock(false);},still?0:500);
+  });
+  var btns=document.querySelectorAll('.filter button'),groups=document.querySelectorAll('.faction');
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){
+    var f=this.getAttribute('data-f');
+    for(var j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed',btns[j]===this?'true':'false');}
+    for(var k=0;k<groups.length;k++){groups[k].hidden=!(f==='all'||groups[k].getAttribute('data-f')===f);}
+  });}
+  var dial=document.getElementById('dial'),marks=dial.querySelectorAll('button'),mn=document.getElementById('markName'),md=document.getElementById('markDesc'),cur=0,turn=0;
+  for(var m=0;m<marks.length;m++){marks[m].addEventListener('click',function(){
+    var n=+this.getAttribute('data-i'),d=n-cur;
+    if(d>5){d-=10;}if(d<-5){d+=10;}
+    turn+=d;cur=n;
+    dial.style.setProperty('--a',(turn*36)+'deg');
+    for(var q=0;q<marks.length;q++){marks[q].setAttribute('aria-pressed',marks[q]===this?'true':'false');}
+    mn.textContent=this.textContent;md.textContent=this.getAttribute('data-d');
+  });}
+})();
+</script>
+</body>
+</html>
