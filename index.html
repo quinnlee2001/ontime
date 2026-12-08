@@ -132,6 +132,11 @@ ul.nums{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-co
 ul.nums li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem}
 ul.nums b{display:block;font-family:"Hahmlet",serif;font-size:1.15rem;color:var(--brass2)}
 ul.nums span{font-size:.96rem}
+ol.bonds{list-style:none;margin:1rem 0 .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+ol.bonds li{flex:1 1 0;min-width:4.2rem;display:flex;flex-direction:column;align-items:center;padding:.55rem .2rem .45rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:4px}
+ol.bonds .em{font-size:1.6rem;line-height:1.2}
+ol.bonds .nm{font-size:.86rem;margin-top:.2rem}
+.key{font-size:.95rem;opacity:.85}
 pre.rec{margin:1rem 0 0;padding:.7rem .9rem;background:#070c17;border:1px solid var(--line);border-radius:4px;font-family:ui-monospace,"D2Coding",monospace;font-size:.9rem;white-space:pre-wrap;color:var(--brass2)}
 dl.cmd{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;margin:.5rem 0 0}
 dl.cmd dt{font-weight:700;color:var(--brass2);font-family:ui-monospace,monospace}
@@ -203,6 +208,7 @@ body{text-align:justify}
     <li><a href="#people">등장인물</a></li>
     <li><a href="#start">시작</a></li>
     <li><a href="#numbers">숫자</a></li>
+    <li><a href="#bonds">관계</a></li>
     <li><a href="#play">할 수 있는 일</a></li>
   </ul>
   <span class="play" aria-disabled="true">공개 예정</span>
@@ -369,18 +375,27 @@ body{text-align:justify}
 </section>
 
 <section class="sheet" id="numbers">
-  <h2>상태창의 숫자 <small>여섯 값</small></h2>
-  <p>응답마다 끝에 붙는 상태창의 [스탯] 줄에 여섯 값이 적힙니다.</p>
+  <h2>상태창의 숫자 <small>다섯 값</small></h2>
+  <p>응답마다 끝에 붙는 상태창의 [스탯] 줄에 다섯 값이 적힙니다.</p>
   <ul class="nums">
 <li><b>어긋남</b><span>본부 큰 계기판의 바늘. 사건을 닫을 때마다 현장이 얼마나 엉켰는지에 따라 쌓입니다. 내리는 길은 드뭅니다.</span></li>
 <li><b>현장</b><span>지금 맡은 사건의 어긋남. 새치기꾼의 장난이 퍼지거나 당신이 그 시대에 안 맞는 짓을 하면 오르고, 뒷수습으로 내립니다. 돌아오면 0이 됩니다.</span></li>
 <li><b>종결</b><span>체포로 닫은 사건의 수.</span></li>
 <li><b>신임</b><span>본부 사람들의 믿음. 닫은 사건과 지킨 약속으로 오르고 시말서로 내립니다.</span></li>
-<li><b>단골</b><span>단골들과 쌓인 정. 사정을 들어 주고 수법을 알아봐 주면 오릅니다.</span></li>
 <li><b>특채</b><span>정보원이나 요원이 된 단골의 수.</span></li>
   </ul>
-  <pre class="rec">[스탯]: 어긋남 19｜현장 35｜종결 2｜신임 31｜단골 24｜특채 0</pre>
+  <pre class="rec">[스탯]: 어긋남 19｜현장 35｜종결 2｜신임 31｜특채 0</pre>
   <p>머리줄에는 근무 일수, 턴, 본부 시각, 그리고 출동 중이면 현장의 시대와 시각이 함께 찍힙니다.</p>
+</section>
+
+<section class="sheet" id="bonds">
+  <h2>관계의 변화 <small>얼굴에 다 쓰여 있습니다</small></h2>
+  <p>상태창의 [인연] 줄에는 말을 나눈 사람이 만난 차례로 적히고, 이름 뒤의 얼굴이 그 사람이 당신을 어떻게 보는지 알려 줍니다. 대체로 경계나 중립에서 시작해, 사건을 같이 닫거나 약속을 지키는 큰일이 있을 때 한 칸씩 달라집니다. 말과 선물만으로는 움직이지 않습니다.</p>
+  <ol class="bonds">
+<li><span class="em">😡</span><span class="nm">적대</span></li><li><span class="em">😒</span><span class="nm">냉담</span></li><li><span class="em">🔒</span><span class="nm">경계</span></li><li><span class="em">🤔</span><span class="nm">탐색</span></li><li><span class="em">😐</span><span class="nm">중립</span></li><li><span class="em">🙂</span><span class="nm">호감</span></li><li><span class="em">🤝</span><span class="nm">신뢰</span></li><li><span class="em">😳</span><span class="nm">연모</span></li><li><span class="em">🥰</span><span class="nm">사랑</span></li>
+  </ol>
+  <p class="key">🗝️ 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다.</p>
+  <pre class="rec">[인연]: 설준서😐｜정시우🙂｜선미리🤔｜당선영🔒🗝️</pre>
 </section>
 
 <section class="sheet" id="play">
