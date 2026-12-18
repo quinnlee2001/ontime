@@ -1,0 +1,103 @@
+/* 〈내일 신고는 어제 처리〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-19 사이트 새 틀).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향: 자정과 0시 사이의 황동 관청. 남청 제복의 짙은 바탕, 황동 강조, 창밖 어스름의 주황을 둘째 강조로.
+   장식은 셋: ① 절 머리의 작은 문자판(CSS로 그림. 바늘은 열두 시 쪽을 가리키지 않는다)
+   ② 번호표(인물 카드 모서리의 'No.' 꼬리표, '공개 예정' 단추, 처음 인연 칸)
+   ③ 황동 리벳 판과 관청 서류 종이(안내 상자, 임용 신청서, 역할의 양식 보기).
+   대비는 sigan_site.py 끝에서 잰다(글자 4.5:1 이상). */
+:root{
+  --bg:#10151f; --panel:#18202e; --panel2:#202a3b; --line:rgba(212,165,72,.24);
+  --text:#f1e6cf; --muted:#b9ad96; --accent:#d4a548; --accent-ink:#151007; --accent2:#e88b4f;
+  --paper:#f2e8d3; --paper-ink:#2a2118; --paper-muted:#6a5842; --stamp:#9e2a1f;
+  --font-head:"Nanum Myeongjo","Noto Serif KR",serif;
+  --font-label:"IBM Plex Mono",ui-monospace,monospace;
+  --label-track:.14em;
+  --radius:3px; --btn-radius:3px; --chip-radius:2px;
+  --frame:1px solid rgba(212,165,72,.38);
+  /* 위는 남청 밤, 아래로 갈수록 어스름 주황이 번지는 창밖 + 아주 옅은 가로 결(황동판 긁힘) */
+  --bg-art:radial-gradient(ellipse 110% 55% at 50% 118%,rgba(232,139,79,.14),transparent 70%),
+           repeating-linear-gradient(90deg,rgba(255,255,255,.010) 0 1px,transparent 1px 4px);
+  --head-mark:"";
+}
+h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:800}
+
+/* 머리 띠: 아래에 황동 두 줄 */
+.topbar{border-bottom:1px solid rgba(212,165,72,.45);box-shadow:0 2px 0 rgba(16,21,31,1),0 3px 0 rgba(212,165,72,.18)}
+.brand small{font-family:var(--font-label)}
+
+/* ① 절 머리의 작은 문자판 */
+.sec-head .idx{color:var(--accent);display:inline-flex;align-items:center;gap:.55rem}
+.sec-head .idx::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;border:1.5px solid var(--accent);
+  background:conic-gradient(from 0deg,transparent 0 56deg,var(--accent) 56deg 62deg,transparent 62deg 208deg,var(--accent2) 208deg 211deg,transparent 211deg)}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.sec-head h2 .dot{color:var(--accent2)}
+.strip b{color:var(--accent);font-family:var(--font-label)}
+.strip{border-color:var(--line)}
+
+/* ③ 황동 리벳 판: 상자 네 귀에 작은 리벳 */
+.box,.fac,.stat{border:1px solid var(--line);
+  background:radial-gradient(circle at 8px 8px,rgba(212,165,72,.55) 0 2px,transparent 2.5px),
+             radial-gradient(circle at calc(100% - 8px) 8px,rgba(212,165,72,.55) 0 2px,transparent 2.5px),
+             radial-gradient(circle at 8px calc(100% - 8px),rgba(212,165,72,.55) 0 2px,transparent 2.5px),
+             radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),rgba(212,165,72,.55) 0 2px,transparent 2.5px),
+             linear-gradient(180deg,rgba(212,165,72,.06),transparent 40%),var(--panel)}
+.fac,.stat{border-top:3px solid var(--fc,var(--accent))}
+.filters button,.ptabs button{border-color:var(--line)}
+.ptabs button small{font-family:var(--font-label);letter-spacing:.08em}
+.pcard:hover .ph{border-color:var(--accent)}
+.hero figure,.place figure,.pcard .ph{box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+/* ② 번호표: 카드 모서리 No. 꼬리표, 소속 꼬리표, 처음 인연, 공개 예정 */
+.people{counter-reset:ticket}
+.people li{counter-increment:ticket}
+.pcard .ph{position:relative}
+.pcard .ph::before{content:"No." counter(ticket,decimal-leading-zero);position:absolute;top:8px;left:8px;z-index:1;
+  font-family:var(--font-label);font-size:.72rem;letter-spacing:.06em;padding:.15rem .45rem;background:var(--paper);color:var(--paper-ink);
+  border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.4);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 3px,#000 3.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 3px,#000 3.5px) right/51% 100% no-repeat;
+          mask:radial-gradient(circle at 0 50%,transparent 3px,#000 3.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 3px,#000 3.5px) right/51% 100% no-repeat}
+.tag{border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:2px;font-family:var(--font-label);font-size:.72rem}
+.pm .bond{color:var(--accent2);font-weight:700}
+.play[aria-disabled="true"]{border:1px dashed var(--accent);color:var(--accent);background:rgba(212,165,72,.06);opacity:1;font-family:var(--font-label);letter-spacing:.04em}
+.pm .chips span{background:transparent;border:1px solid var(--line);color:var(--accent)}
+
+/* 관청 서류 종이: 역할의 양식 보기, 임용 신청서 */
+.role-card pre,.form{background:var(--paper);color:var(--paper-ink);border:1px solid #c7b089;border-radius:2px;box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(180deg,transparent 0 1.6rem,rgba(106,88,66,.18) 1.6rem calc(1.6rem + 1px));line-height:1.6rem;font-family:"Nanum Myeongjo","Noto Serif KR",serif}
+.form dt{color:var(--paper-muted)}
+.form h4{color:var(--stamp);font-family:var(--font-head);letter-spacing:.04em}
+.role-card .pic{background:radial-gradient(ellipse at 50% 125%,rgba(232,139,79,.4),transparent 65%),linear-gradient(180deg,#141b29,#3a2a2a);display:grid;place-items:center}
+.role-card .pic img{width:88px;height:88px;object-fit:contain}
+.code{background:#0b0f17;border:1px solid var(--line);color:#efe2c6}
+.manual>header .n{color:var(--accent2);font-family:var(--font-label)}
+
+/* 장소 탭 두 줄(청사 열 곳, 문이 열리는 열 곳) */
+.plabel{font-family:var(--font-label);font-size:.76rem;letter-spacing:.14em;color:var(--muted);margin:.2rem 0 .4rem}
+.ptabs+.plabel{margin-top:.4rem}
+
+/* 엔딩 그림 줄(이름 없이 그림만) */
+.endings{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin:1.2rem 0 0;padding:0;list-style:none}
+.endings li{border-radius:var(--radius);overflow:hidden;border:var(--frame);aspect-ratio:1005/1490;background:var(--panel)}
+.endings img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1000px){.endings{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:640px){.endings{grid-template-columns:repeat(3,1fr)}.role-card .pic img{width:68px;height:68px}}
+
+/* 입장 절의 썸네일 */
+.enter .poster{width:min(270px,70%);margin:0 auto 1.4rem;border-radius:var(--radius);overflow:hidden;border:var(--frame);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.enter .poster img{width:100%;height:auto}
+
+/* 회전문의 규칙, 사건 하나의 흐름 */
+.rules{list-style:none;margin:0;padding:0;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.rules li::before{content:counter(r);font-family:var(--font-label);color:var(--accent);font-size:.95rem}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.flow4 li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.75rem .75rem;font-size:.9rem;line-height:1.55;counter-increment:s}
+.flow4 li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--font-label);color:var(--accent2);font-size:.78rem}
+.flow4 b{display:block;font-family:var(--font-head);font-size:1.05rem}
+@media (max-width:900px){.flow4{grid-template-columns:1fr 1fr}}
+
+/* 문이 열리는 열 곳 표(장소 탭 위의 문자판 줄) */
+.dials{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.dials li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.6rem .7rem;font-size:.86rem;line-height:1.5}
+.dials b{display:block;font-family:var(--font-head);color:var(--accent);font-size:1rem}
+@media (max-width:900px){.dials{grid-template-columns:1fr 1fr}}
