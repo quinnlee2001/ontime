@@ -101,3 +101,10 @@ h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:800}
 .dials li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.6rem .7rem;font-size:.86rem;line-height:1.5}
 .dials b{display:block;font-family:var(--font-head);color:var(--accent);font-size:1rem}
 @media (max-width:900px){.dials{grid-template-columns:1fr 1fr}}
+
+/* 세계 절의 그림 셋(2026-12-19 등록 전 점검 5단계: 글만 길게 이어지던 곳) */
+.worldpics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.4rem}
+.worldpics figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--panel2);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.worldpics img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover}
+.worldpics figcaption{padding:.55rem .8rem;font-size:.86rem;color:var(--muted);line-height:1.5}
+@media (max-width:900px){.worldpics{grid-template-columns:1fr}}
