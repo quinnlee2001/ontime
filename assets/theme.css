@@ -108,3 +108,4 @@ h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:800}
 .worldpics img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover}
 .worldpics figcaption{padding:.55rem .8rem;font-size:.86rem;color:var(--muted);line-height:1.5}
 @media (max-width:900px){.worldpics{grid-template-columns:1fr}}
+@media (max-width:700px){body{text-align:left}.cmd button{justify-self:end}}
